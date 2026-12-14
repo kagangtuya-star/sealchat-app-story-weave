@@ -1,0 +1,566 @@
+{
+  "cases": [
+    {
+      "name": "Explicitly load academy example",
+      "client": "alice",
+      "action": "backend.call",
+      "method": "board.command",
+      "params": {
+        "requestId": "seed",
+        "expectedVersion": 0,
+        "command": {
+          "type": "reset"
+        }
+      }
+    },
+    {
+      "name": "PL cannot read the hidden card",
+      "client": "bob",
+      "action": "backend.call",
+      "method": "board.node",
+      "params": {
+        "nodeId": "sealed"
+      },
+      "expectEquals": null
+    },
+    {
+      "name": "spectator cannot read the hidden card",
+      "client": "carol",
+      "action": "backend.call",
+      "method": "board.node",
+      "params": {
+        "nodeId": "sealed"
+      },
+      "expectEquals": null
+    },
+    {
+      "name": "frontend cannot directly read backend storage",
+      "client": "bob",
+      "action": "storage.get",
+      "key": "story-weave.board.v1",
+      "expectErrorCode": "CAPABILITY_DENIED"
+    },
+    {
+      "name": "PL cannot alter clocks even with forged manager fields",
+      "client": "bob",
+      "action": "backend.call",
+      "method": "board.command",
+      "params": {
+        "requestId": "forged",
+        "command": {
+          "type": "adjust",
+          "nodeId": "ritual",
+          "delta": 1,
+          "canManageWorld": true
+        }
+      },
+      "expectErrorCode": "PERMISSION_DENIED"
+    },
+    {
+      "name": "spectator cannot claim a task",
+      "client": "carol",
+      "action": "backend.call",
+      "method": "board.command",
+      "params": {
+        "requestId": "spectator-claim",
+        "command": {
+          "type": "claim",
+          "nodeId": "evacuation"
+        }
+      },
+      "expectErrorCode": "PERMISSION_DENIED"
+    },
+    {
+      "name": "invalid delta is rejected",
+      "client": "alice",
+      "action": "backend.call",
+      "method": "board.command",
+      "params": {
+        "requestId": "invalid-delta",
+        "command": {
+          "type": "adjust",
+          "nodeId": "ritual",
+          "delta": 999
+        }
+      },
+      "expectErrorCode": "INVALID_PARAMS"
+    },
+    {
+      "name": "GM advances a clock and notifies another client",
+      "client": "alice",
+      "action": "backend.call",
+      "method": "board.command",
+      "params": {
+        "requestId": "advance-1",
+        "expectedVersion": 1,
+        "command": {
+          "type": "adjust",
+          "nodeId": "ritual",
+          "delta": 1
+        }
+      },
+      "expectEvent": {
+        "client": "bob",
+        "topic": "board.changed",
+        "expectSubset": {
+          "version": 2
+        }
+      }
+    },
+    {
+      "name": "PL sees the new public progress",
+      "client": "bob",
+      "action": "backend.call",
+      "method": "board.node",
+      "params": {
+        "nodeId": "ritual"
+      },
+      "expectEquals": {
+        "id": "ritual",
+        "type": "clock",
+        "title": "仪式失控",
+        "x": 0,
+        "y": 0,
+        "value": 5,
+        "segments": 6,
+        "tone": "crisis",
+        "hidden": false,
+        "description": "每次局势推进增加一格；填满后魔力泄漏增加两格。",
+        "assignees": [],
+        "paused": false
+      }
+    },
+    {
+      "name": "retrying a committed request is idempotent even with old version",
+      "client": "alice",
+      "action": "backend.call",
+      "method": "board.command",
+      "params": {
+        "requestId": "advance-1",
+        "expectedVersion": 1,
+        "command": {
+          "type": "adjust",
+          "nodeId": "ritual",
+          "delta": 1
+        }
+      }
+    },
+    {
+      "name": "duplicate request did not advance twice",
+      "client": "bob",
+      "action": "backend.call",
+      "method": "board.node",
+      "params": {
+        "nodeId": "ritual"
+      },
+      "expectEquals": {
+        "id": "ritual",
+        "type": "clock",
+        "title": "仪式失控",
+        "x": 0,
+        "y": 0,
+        "value": 5,
+        "segments": 6,
+        "tone": "crisis",
+        "hidden": false,
+        "description": "每次局势推进增加一格；填满后魔力泄漏增加两格。",
+        "assignees": [],
+        "paused": false
+      }
+    },
+    {
+      "name": "same request ID cannot carry another command",
+      "client": "alice",
+      "action": "backend.call",
+      "method": "board.command",
+      "params": {
+        "requestId": "advance-1",
+        "command": {
+          "type": "adjust",
+          "nodeId": "ritual",
+          "delta": 2
+        }
+      },
+      "expectErrorCode": "INVALID_PARAMS"
+    },
+    {
+      "name": "new request with stale version is rejected",
+      "client": "alice",
+      "action": "backend.call",
+      "method": "board.command",
+      "params": {
+        "requestId": "stale-version",
+        "expectedVersion": 1,
+        "command": {
+          "type": "adjust",
+          "nodeId": "ritual",
+          "delta": 1
+        }
+      },
+      "expectErrorCode": "REVISION_CONFLICT"
+    },
+    {
+      "name": "completion performs both chained effects atomically",
+      "client": "alice",
+      "action": "backend.call",
+      "method": "board.command",
+      "params": {
+        "requestId": "advance-2",
+        "expectedVersion": 2,
+        "command": {
+          "type": "adjust",
+          "nodeId": "ritual",
+          "delta": 1
+        }
+      }
+    },
+    {
+      "name": "completion increments the leak by two",
+      "client": "bob",
+      "action": "backend.call",
+      "method": "board.node",
+      "params": {
+        "nodeId": "leak"
+      },
+      "expectEquals": {
+        "id": "leak",
+        "type": "clock",
+        "title": "魔力泄漏",
+        "x": 400,
+        "y": 0,
+        "value": 5,
+        "segments": 6,
+        "tone": "crisis",
+        "hidden": false,
+        "description": "达到五格时，封印下的秘密将向所有人揭露。",
+        "assignees": [],
+        "paused": false
+      }
+    },
+    {
+      "name": "crossing the threshold reveals the hidden card to PL",
+      "client": "bob",
+      "action": "backend.call",
+      "method": "board.node",
+      "params": {
+        "nodeId": "sealed"
+      },
+      "expectEquals": {
+        "id": "sealed",
+        "type": "note",
+        "title": "封印破裂 · 实验体苏醒",
+        "x": 800,
+        "y": 0,
+        "value": 0,
+        "segments": 4,
+        "tone": "crisis",
+        "hidden": false,
+        "description": "一团披着雨幕的魔法生命脱离封印，正在寻找自己的名字。",
+        "assignees": [],
+        "paused": false
+      }
+    },
+    {
+      "name": "GM undoes the whole previous transaction",
+      "client": "alice",
+      "action": "backend.call",
+      "method": "board.command",
+      "params": {
+        "requestId": "undo-1",
+        "expectedVersion": 3,
+        "command": {
+          "type": "undo"
+        }
+      }
+    },
+    {
+      "name": "undo restores source progress",
+      "client": "bob",
+      "action": "backend.call",
+      "method": "board.node",
+      "params": {
+        "nodeId": "ritual"
+      },
+      "expectEquals": {
+        "id": "ritual",
+        "type": "clock",
+        "title": "仪式失控",
+        "x": 0,
+        "y": 0,
+        "value": 5,
+        "segments": 6,
+        "tone": "crisis",
+        "hidden": false,
+        "description": "每次局势推进增加一格；填满后魔力泄漏增加两格。",
+        "assignees": [],
+        "paused": false
+      }
+    },
+    {
+      "name": "undo restores the linked clock",
+      "client": "bob",
+      "action": "backend.call",
+      "method": "board.node",
+      "params": {
+        "nodeId": "leak"
+      },
+      "expectEquals": {
+        "id": "leak",
+        "type": "clock",
+        "title": "魔力泄漏",
+        "x": 400,
+        "y": 0,
+        "value": 3,
+        "segments": 6,
+        "tone": "crisis",
+        "hidden": false,
+        "description": "达到五格时，封印下的秘密将向所有人揭露。",
+        "assignees": [],
+        "paused": false
+      }
+    },
+    {
+      "name": "undo does not pretend to retract information already revealed",
+      "client": "bob",
+      "action": "backend.call",
+      "method": "board.node",
+      "params": {
+        "nodeId": "sealed"
+      },
+      "expectEquals": {
+        "id": "sealed",
+        "type": "note",
+        "title": "封印破裂 · 实验体苏醒",
+        "x": 800,
+        "y": 0,
+        "value": 0,
+        "segments": 4,
+        "tone": "crisis",
+        "hidden": false,
+        "description": "一团披着雨幕的魔法生命脱离封印，正在寻找自己的名字。",
+        "assignees": [],
+        "paused": false
+      }
+    },
+    {
+      "name": "member may claim a public goal",
+      "client": "bob",
+      "action": "backend.call",
+      "method": "board.command",
+      "params": {
+        "requestId": "claim-1",
+        "expectedVersion": 4,
+        "command": {
+          "type": "claim",
+          "nodeId": "evacuation"
+        }
+      },
+      "expectEvent": {
+        "client": "alice",
+        "topic": "board.changed",
+        "expectSubset": {
+          "version": 5
+        }
+      }
+    },
+    {
+      "name": "spectator sees participation count without claimant identities",
+      "client": "carol",
+      "action": "backend.call",
+      "method": "board.node",
+      "params": {
+        "nodeId": "evacuation"
+      },
+      "expectEquals": {
+        "id": "evacuation",
+        "type": "clock",
+        "title": "组织学生撤离",
+        "x": 0,
+        "y": 330,
+        "value": 1,
+        "segments": 4,
+        "tone": "goal",
+        "hidden": false,
+        "description": "玩家可以认领协助。所有人安全之后，GM 将时钟推进至完成。",
+        "assignees": [],
+        "paused": false,
+        "participantCount": 1
+      }
+    },
+    {
+      "name": "stale undo cannot overwrite a later player's action",
+      "client": "alice",
+      "action": "backend.call",
+      "method": "board.command",
+      "params": {
+        "requestId": "unsafe-undo",
+        "expectedVersion": 4,
+        "command": {
+          "type": "undo"
+        }
+      },
+      "expectErrorCode": "REVISION_CONFLICT"
+    },
+    {
+      "name": "repair completion pauses both crisis clocks",
+      "client": "alice",
+      "action": "backend.call",
+      "method": "board.command",
+      "params": {
+        "requestId": "repair-1",
+        "expectedVersion": 5,
+        "command": {
+          "type": "adjust",
+          "nodeId": "repair",
+          "delta": 2
+        }
+      }
+    },
+    {
+      "name": "first crisis is paused",
+      "client": "bob",
+      "action": "backend.call",
+      "method": "board.node",
+      "params": {
+        "nodeId": "ritual"
+      },
+      "expectEquals": {
+        "id": "ritual",
+        "type": "clock",
+        "title": "仪式失控",
+        "x": 0,
+        "y": 0,
+        "value": 5,
+        "segments": 6,
+        "tone": "crisis",
+        "hidden": false,
+        "description": "每次局势推进增加一格；填满后魔力泄漏增加两格。",
+        "assignees": [],
+        "paused": true
+      }
+    },
+    {
+      "name": "second crisis is paused",
+      "client": "bob",
+      "action": "backend.call",
+      "method": "board.node",
+      "params": {
+        "nodeId": "leak"
+      },
+      "expectEquals": {
+        "id": "leak",
+        "type": "clock",
+        "title": "魔力泄漏",
+        "x": 400,
+        "y": 0,
+        "value": 3,
+        "segments": 6,
+        "tone": "crisis",
+        "hidden": false,
+        "description": "达到五格时，封印下的秘密将向所有人揭露。",
+        "assignees": [],
+        "paused": true
+      }
+    },
+    {
+      "name": "paused clock cannot advance",
+      "client": "alice",
+      "action": "backend.call",
+      "method": "board.command",
+      "params": {
+        "requestId": "paused-adjust",
+        "expectedVersion": 6,
+        "command": {
+          "type": "adjust",
+          "nodeId": "ritual",
+          "delta": 1
+        }
+      }
+    },
+    {
+      "name": "paused progress stays unchanged",
+      "client": "bob",
+      "action": "backend.call",
+      "method": "board.node",
+      "params": {
+        "nodeId": "ritual"
+      },
+      "expectEquals": {
+        "id": "ritual",
+        "type": "clock",
+        "title": "仪式失控",
+        "x": 0,
+        "y": 0,
+        "value": 5,
+        "segments": 6,
+        "tone": "crisis",
+        "hidden": false,
+        "description": "每次局势推进增加一格；填满后魔力泄漏增加两格。",
+        "assignees": [],
+        "paused": true
+      }
+    },
+    {
+      "name": "GM creates an unpublished note",
+      "client": "alice",
+      "action": "backend.call",
+      "method": "board.command",
+      "params": {
+        "requestId": "create-secret",
+        "expectedVersion": 7,
+        "command": {
+          "type": "create",
+          "nodeType": "note",
+          "title": "后续章节",
+          "hidden": true
+        }
+      }
+    },
+    {
+      "name": "new hidden note never reaches the PL response",
+      "client": "bob",
+      "action": "backend.call",
+      "method": "board.node",
+      "params": {
+        "nodeId": "node-7"
+      },
+      "expectEquals": null
+    },
+    {
+      "name": "self-loop is rejected",
+      "client": "alice",
+      "action": "backend.call",
+      "method": "board.command",
+      "params": {
+        "requestId": "self-loop",
+        "command": {
+          "type": "connect",
+          "source": "repair",
+          "target": "repair",
+          "event": "complete",
+          "action": "advance",
+          "amount": 1
+        }
+      },
+      "expectErrorCode": "INVALID_PARAMS"
+    },
+    {
+      "name": "indirect logic cycle is rejected",
+      "client": "alice",
+      "action": "backend.call",
+      "method": "board.command",
+      "params": {
+        "requestId": "indirect-cycle",
+        "command": {
+          "type": "connect",
+          "source": "leak",
+          "target": "ritual",
+          "event": "complete",
+          "action": "advance",
+          "amount": 1
+        }
+      },
+      "expectErrorCode": "INVALID_PARAMS"
+    }
+  ]
+}

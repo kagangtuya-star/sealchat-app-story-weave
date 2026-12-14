@@ -1,0 +1,10 @@
+{
+  "instance": {"id":"story-weave","worldId":"local","channelId":"stage","scope":"channel"},
+  "host": {"capabilities":["permissions.read","storage.read","storage.write","events.publish"]},
+  "steps": [
+    {"id":"empty","invoke":{"kind":"foreground","target":{"type":"rpc","name":"board.get"},"userId":"reader","channelId":"stage","lease":"session","input":{}}},
+    {"id":"no-send","invoke":{"kind":"foreground","target":{"type":"rpc","name":"board.announce"},"userId":"reader","channelId":"stage","lease":"session","input":{}}},
+    {"id":"no-sync","invoke":{"kind":"foreground","target":{"type":"rpc","name":"board.syncClock"},"userId":"reader","channelId":"stage","lease":"session","input":{}}},
+    {"id":"no-reset","invoke":{"kind":"foreground","target":{"type":"rpc","name":"board.command"},"userId":"reader","channelId":"stage","lease":"session","input":{"requestId":"demo","expectedVersion":0,"command":{"type":"reset"}}}}
+  ]
+}
