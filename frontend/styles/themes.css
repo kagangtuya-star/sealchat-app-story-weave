@@ -1,0 +1,46 @@
+/* Each theme sets only base colors; every other token is derived in workspace.css. */
+main,[data-theme=obsidian] {
+  color-scheme:dark;
+  --bg:#141518; --paper:#1f2125; --raised:#2a2d33; --line:#3d414a; --ink:#eef0f4; --sub:#a7acb7;
+  --accent:#8fe3c8; --contrast:#0c2620; --danger:#ff8a7d; --gold:#f2c46d; --wire:#7f8591; --rule:#ab9cff;
+  --grid-dot:#2a2d33; --shadow-c:rgb(0 0 0 / .32);
+}
+[data-theme=porcelain] {
+  color-scheme:light;
+  --bg:#eef0f3; --paper:#fff; --raised:#f1f3f6; --line:#d3d9e0; --ink:#17202a; --sub:#55626e;
+  --accent:#0b7a66; --contrast:#fff; --danger:#c3353d; --gold:#8c5d00; --wire:#8994a1; --rule:#6a4fd6;
+  --grid-dot:#cfd5dc; --shadow-c:rgb(28 38 52 / .1);
+}
+[data-theme=arcana] {
+  color-scheme:dark;
+  --bg:#0c1f1a; --paper:#14302a; --raised:#1d3c34; --line:#45594a; --ink:#f6ecd3; --sub:#cfc19f;
+  --accent:#8ee5c0; --contrast:#0b231b; --danger:#ff9a86; --gold:#e2c17a; --wire:#b59a5d; --rule:#c8aaff;
+  --grid-dot:#1f382f; --shadow-c:rgb(0 8 5 / .38);
+}
+[data-theme=thread] {
+  color-scheme:light;
+  --bg:#d8ccb8; --paper:#fffaef; --raised:#f2e9d8; --line:#c5b59c; --ink:#352c25; --sub:#5f5041;
+  --accent:#1c6a5a; --contrast:#fff; --danger:#a7262f; --gold:#8b5a10; --wire:#b02a33; --rule:#5a43b8;
+  --grid-dot:#c9bca6; --shadow-c:rgb(60 40 20 / .16);
+  --grid:repeating-linear-gradient(90deg,rgb(105 67 29 / .05) 0 1px,transparent 1px 4px),repeating-linear-gradient(rgb(105 67 29 / .05) 0 1px,transparent 1px 4px);
+}
+[data-theme=signal] {
+  color-scheme:dark;
+  --bg:#08161b; --paper:#0e232a; --raised:#153138; --line:#26505b; --ink:#e2fbfd; --sub:#9bc2c8;
+  --accent:#5ef0dc; --contrast:#04201c; --danger:#ff8f86; --gold:#ffd27a; --wire:#4cb5bb; --rule:#b3a3ff;
+  --grid-dot:#12303a; --shadow-c:rgb(0 0 0 / .4);
+  --grid:linear-gradient(rgb(32 64 75 / .5) 1px,transparent 1px),linear-gradient(90deg,rgb(32 64 75 / .5) 1px,transparent 1px);
+  --radius-node:4px;
+}
+/* Restrained flourishes: identity comes from type, ports and the clock face, not decoration. */
+[data-theme=arcana] .node .title,[data-theme=arcana] .panel-title b { font-family:"Noto Serif SC","Source Han Serif SC",Georgia,serif; letter-spacing:.01em }
+[data-theme=arcana] .node:not(.drawing):not(.text):not(.group)::before { content:''; position:absolute; inset:4px; border:1px solid color-mix(in srgb,var(--gold) 22%,transparent); border-radius:3px; pointer-events:none }
+[data-theme=arcana] .port { border-radius:2px; transform:rotate(45deg) }
+[data-theme=arcana] .clock-face .track { stroke:color-mix(in srgb,var(--gold) 35%,transparent); stroke-width:.8; stroke-dasharray:1 2.2 }
+[data-theme=thread] .node:not(.drawing):not(.text):not(.group)::before { content:''; position:absolute; width:11px; height:11px; top:-5px; left:calc(50% - 5px); border-radius:50%; background:var(--wire); box-shadow:1px 2px 3px rgb(0 0 0 / .3) }
+[data-theme=thread] .wire.relation { stroke-width:2.2 }
+[data-theme=thread] .node { border-radius:4px }
+[data-theme=signal] .node { border-radius:var(--radius-node) }
+[data-theme=signal] .node .heading .title { letter-spacing:.02em }
+[data-theme=signal] .wire.rule { animation:pulse 1.8s linear infinite }
+@keyframes pulse { to { stroke-dashoffset:-22 } }
