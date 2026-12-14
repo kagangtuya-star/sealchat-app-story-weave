@@ -1,0 +1,34 @@
+{
+  "name": "sealchat-story-weave-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SealChat TRPG 叙事节点画板参考实现",
+  "scripts": {
+    "dev": "sealchat app dev . --port 5180",
+    "validate": "sealchat app validate . --json",
+    "typecheck": "vue-tsc --noEmit",
+    "test:domain": "node --test dev/domain.test.mjs",
+    "test:concurrency": "node --test dev/concurrency.test.mjs",
+    "test": "sealchat app test . --json",
+    "build": "sealchat app build .",
+    "pack": "sealchat app pack ."
+  },
+  "dependencies": {
+    "@vue/reactivity": "3.5.27",
+    "@xyflow/vue": "2.1.0",
+    "vue": "3.5.27"
+  },
+  "devDependencies": {
+    "@sealchat/cli": "0.1.4",
+    "typescript": "5.9.3",
+    "vue-tsc": "3.1.8"
+  },
+  "overrides": {
+    "vue": "3.5.27",
+    "@vue/reactivity": "3.5.27"
+  },
+  "engines": {
+    "node": ">=24.15.0"
+  }
+}

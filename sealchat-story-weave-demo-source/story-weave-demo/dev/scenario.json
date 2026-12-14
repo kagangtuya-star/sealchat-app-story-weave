@@ -1,0 +1,14 @@
+{
+  "users": { "alice": "主持人", "bob": "调查员", "carol": "旁观者" },
+  "worlds": [{
+    "id": "magaambya", "name": "玛甘比演示世界",
+    "channels": [{ "id": "raincourt", "name": "雨庭危机" }],
+    "roles": { "alice": "owner", "bob": "member", "carol": "spectator" },
+    "apps": [{ "manifest": "manifest.json", "approve": "all", "instances": [{ "id": "story-weave", "scope": "channel", "channelId": "raincourt" }] }]
+  }],
+  "clients": [
+    { "id": "alice", "userId": "alice", "worldId": "magaambya", "channelId": "raincourt" },
+    { "id": "bob", "userId": "bob", "worldId": "magaambya", "channelId": "raincourt" },
+    { "id": "carol", "userId": "carol", "worldId": "magaambya", "channelId": "raincourt" }
+  ]
+}

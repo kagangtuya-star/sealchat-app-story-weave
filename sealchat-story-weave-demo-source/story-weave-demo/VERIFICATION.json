@@ -1,0 +1,463 @@
+{
+  "verifiedOn": "2026-12-14",
+  "sourceRepository": "https://github.com/kagangtuya-star/sealchat-cli",
+  "sourceCommit": "127a62e0057aa018592f9ca321e43b4202fef866",
+  "npmCliVersion": "0.1.4",
+  "npmCliGitHead": "110892a93679d0fced364b08a0798f95f6f5b8e9",
+  "nodeVersion": "24.24.0",
+  "vue": "3.5.27",
+  "vueFlow": "2.1.0",
+  "typecheck": {
+    "ok": true,
+    "scope": [
+      "frontend",
+      "backend",
+      "shared"
+    ]
+  },
+  "npmCliTests": {
+    "ok": true,
+    "summary": {
+      "total": 36,
+      "passed": 36,
+      "failed": 0
+    },
+    "checks": [
+      {
+        "name": "manifest.validate",
+        "ok": true,
+        "detail": "sealchat.story-weave.demo@0.1.0"
+      },
+      {
+        "name": "app.build",
+        "ok": true,
+        "detail": "5 files (with backend/worker.js)"
+      },
+      {
+        "name": "app.pack",
+        "ok": true,
+        "detail": "5 entries, 123294 bytes, sha256=466b665600e9"
+      },
+      {
+        "name": "backend.load",
+        "ok": true,
+        "detail": "backend/worker.js initialized in DevRuntime"
+      },
+      {
+        "name": "runtime.handshake",
+        "ok": true,
+        "detail": "3 client session(s) verified"
+      },
+      {
+        "name": "case:PL cannot read the hidden card",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:spectator cannot read the hidden card",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:frontend cannot directly read backend storage",
+        "ok": true,
+        "detail": "expected error CAPABILITY_DENIED"
+      },
+      {
+        "name": "case:PL cannot alter clocks even with forged manager fields",
+        "ok": true,
+        "detail": "expected error PERMISSION_DENIED"
+      },
+      {
+        "name": "case:spectator cannot claim a task",
+        "ok": true,
+        "detail": "expected error PERMISSION_DENIED"
+      },
+      {
+        "name": "case:invalid delta is rejected",
+        "ok": true,
+        "detail": "expected error INVALID_PARAMS"
+      },
+      {
+        "name": "case:GM advances a clock and notifies another client",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:PL sees the new public progress",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:retrying a committed request is idempotent even with old version",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:duplicate request did not advance twice",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:same request ID cannot carry another command",
+        "ok": true,
+        "detail": "expected error INVALID_PARAMS"
+      },
+      {
+        "name": "case:new request with stale version is rejected",
+        "ok": true,
+        "detail": "expected error REVISION_CONFLICT"
+      },
+      {
+        "name": "case:completion performs both chained effects atomically",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:completion increments the leak by two",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:crossing the threshold reveals the hidden card to PL",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:GM undoes the whole previous transaction",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:undo restores source progress",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:undo restores the linked clock",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:undo does not pretend to retract information already revealed",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:member may claim a public goal",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:task claim is visible to everyone",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:GM cannot undo through a later player's action",
+        "ok": true,
+        "detail": "expected error PERMISSION_DENIED"
+      },
+      {
+        "name": "case:repair completion pauses both crisis clocks",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:first crisis is paused",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:second crisis is paused",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:paused clock cannot advance",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:paused progress stays unchanged",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:GM creates an unpublished note",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:new hidden note never reaches the PL response",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:self-loop is rejected",
+        "ok": true,
+        "detail": "expected error INVALID_PARAMS"
+      },
+      {
+        "name": "case:indirect logic cycle is rejected",
+        "ok": true,
+        "detail": "expected error INVALID_PARAMS"
+      }
+    ]
+  },
+  "sourceCliTests": {
+    "ok": true,
+    "summary": {
+      "total": 36,
+      "passed": 36,
+      "failed": 0
+    },
+    "checks": [
+      {
+        "name": "manifest.validate",
+        "ok": true,
+        "detail": "sealchat.story-weave.demo@0.1.0"
+      },
+      {
+        "name": "app.build",
+        "ok": true,
+        "detail": "5 files (with backend/worker.js)"
+      },
+      {
+        "name": "app.pack",
+        "ok": true,
+        "detail": "5 entries, 126975 bytes, sha256=88f4c13865b0"
+      },
+      {
+        "name": "backend.load",
+        "ok": true,
+        "detail": "backend/worker.js initialized in DevRuntime"
+      },
+      {
+        "name": "runtime.handshake",
+        "ok": true,
+        "detail": "3 client session(s) verified"
+      },
+      {
+        "name": "case:PL cannot read the hidden card",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:spectator cannot read the hidden card",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:frontend cannot directly read backend storage",
+        "ok": true,
+        "detail": "expected error CAPABILITY_DENIED"
+      },
+      {
+        "name": "case:PL cannot alter clocks even with forged manager fields",
+        "ok": true,
+        "detail": "expected error PERMISSION_DENIED"
+      },
+      {
+        "name": "case:spectator cannot claim a task",
+        "ok": true,
+        "detail": "expected error PERMISSION_DENIED"
+      },
+      {
+        "name": "case:invalid delta is rejected",
+        "ok": true,
+        "detail": "expected error INVALID_PARAMS"
+      },
+      {
+        "name": "case:GM advances a clock and notifies another client",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:PL sees the new public progress",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:retrying a committed request is idempotent even with old version",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:duplicate request did not advance twice",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:same request ID cannot carry another command",
+        "ok": true,
+        "detail": "expected error INVALID_PARAMS"
+      },
+      {
+        "name": "case:new request with stale version is rejected",
+        "ok": true,
+        "detail": "expected error REVISION_CONFLICT"
+      },
+      {
+        "name": "case:completion performs both chained effects atomically",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:completion increments the leak by two",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:crossing the threshold reveals the hidden card to PL",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:GM undoes the whole previous transaction",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:undo restores source progress",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:undo restores the linked clock",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:undo does not pretend to retract information already revealed",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:member may claim a public goal",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:task claim is visible to everyone",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:GM cannot undo through a later player's action",
+        "ok": true,
+        "detail": "expected error PERMISSION_DENIED"
+      },
+      {
+        "name": "case:repair completion pauses both crisis clocks",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:first crisis is paused",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:second crisis is paused",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:paused clock cannot advance",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:paused progress stays unchanged",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:GM creates an unpublished note",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:new hidden note never reaches the PL response",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "case:self-loop is rejected",
+        "ok": true,
+        "detail": "expected error INVALID_PARAMS"
+      },
+      {
+        "name": "case:indirect logic cycle is rejected",
+        "ok": true,
+        "detail": "expected error INVALID_PARAMS"
+      }
+    ]
+  },
+  "domainTests": {
+    "passed": 11,
+    "failed": 0,
+    "command": "npm run test:domain"
+  },
+  "concurrencyTests": {
+    "passed": 3,
+    "failed": 0,
+    "command": "npm run test:concurrency"
+  },
+  "devHost": {
+    "started": true,
+    "mode": "static",
+    "port": 5180
+  },
+  "browserVisualAndInteractionCheck": {
+    "completed": false,
+    "reason": "Local browser executable unavailable; browser download unavailable under environment network policy; cloud browser could not access the local Dev Host."
+  },
+  "productionSealChatTested": false,
+  "realGojaChecked": false,
+  "remoteDeploymentPerformed": false,
+  "assets": [
+    {
+      "path": "backend/worker.js",
+      "bytes": 20961,
+      "gzipBytes": 6018,
+      "sha256": "2f4e7f6f05562385815dd33cf088dc51cfea4ffcb2de30b6f2ad613e935930ce"
+    },
+    {
+      "path": "frontend/THIRD_PARTY_NOTICES.txt",
+      "bytes": 20117,
+      "gzipBytes": 1940,
+      "sha256": "cdf51ad9fe975f4856da16d857016d81f6af2ab5c401ede3afec1480d5d66ef0"
+    },
+    {
+      "path": "frontend/index.html",
+      "bytes": 465,
+      "gzipBytes": 326,
+      "sha256": "ccfc06eea24b26c64f2cda5bf847d8fc74211fcd90c5873255dbf514922483da"
+    },
+    {
+      "path": "frontend/static/index-CUBuO3Rz.css",
+      "bytes": 27428,
+      "gzipBytes": 6254,
+      "sha256": "5cc8e4dfee528c4257f7300d6a3fc0156b3f26a41acce224aecb374db542239b"
+    },
+    {
+      "path": "frontend/static/index-CteetHcX.js",
+      "bytes": 311478,
+      "gzipBytes": 105283,
+      "sha256": "7b9d06bb9a34c540f1292d0ba2e358c605092a19142c2bc9d8968d82114cc4a7"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 577,
+      "gzipBytes": 329,
+      "sha256": "ca1ffecf63c0f8f87267993d7561d00101cabe6c7513e1305ec35df22dee9b35"
+    }
+  ],
+  "installPackage": {
+    "filename": "sealchat.story-weave.demo-0.1.0.zip",
+    "bytes": 125386,
+    "sha256": "a68afe85f27d4e4c9cdb2e45a925ce37dd661318ae0fbc451a4c25e084fd3162"
+  }
+}

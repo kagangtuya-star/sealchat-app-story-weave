@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "kind": "sealchat-channel-app",
+  "id": "sealchat.story-weave.demo",
+  "name": "叙事织网 · 学院危机",
+  "version": "0.1.0",
+  "frontend": {
+    "entry": "frontend/index.html",
+    "capabilities": ["context.read", "events.subscribe", "backend.call"]
+  },
+  "backend": {
+    "entry": "backend/worker.js",
+    "defaultScope": "channel",
+    "activation": "on-demand",
+    "subscriptions": [],
+    "capabilities": ["permissions.read", "storage.read", "storage.write", "events.publish"]
+  }
+}
