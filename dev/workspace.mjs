@@ -67,8 +67,12 @@ try {
     await gm.locator('dialog').waitFor({state:'hidden'})
   }
   await show(gm)
+  // Non-secure hosts can expose getRandomValues without randomUUID.
+  await gm.evaluate(()=>{ Object.defineProperty(crypto,'randomUUID',{value:undefined,configurable:true}) })
   await reset()
   const firstRule=gm.locator('.hit[data-edge="rule-1"]')
+  await firstRule.waitFor({state:'attached'})
+  await gm.evaluate(()=>delete crypto.randomUUID)
   await firstRule.dispatchEvent('click')
   await gm.getByLabel('标签',{exact:true}).fill('同步说明')
   await gm.getByLabel('主持模式',{exact:true}).check()
@@ -121,9 +125,15 @@ try {
   }
   await heading(gm,'sealed').tap()
   await inspect(gm,'权限')
-  await gm.getByLabel('成员 ID',{exact:true}).fill('bob')
+  async function selectMember(id) {
+    await gm.getByText('通过 ID 添加',{exact:true}).click()
+    const input=gm.getByLabel('成员 ID',{exact:true})
+    await input.fill(id)
+    await input.press('Enter')
+  }
+  await selectMember('bob')
   await gm.getByLabel('移动',{exact:true}).check()
-  await button(gm,'保存授权').press('Enter')
+  await button(gm,'授权 1 人').press('Enter')
   await node(player,'sealed').getByText('可移动').waitFor()
   for(const seat of [other,spectator]) {
     await show(seat)
@@ -139,7 +149,7 @@ try {
   await show(gm)
   await click('关闭属性')
   await gm.locator('.presence').click()
-  await gm.getByLabel('预览成员 ID').fill('bob')
+  await selectMember('bob')
   await click('只读预览')
   await node(gm,'sealed').getByText('指定成员').waitFor()
   assert.equal(await button(gm,'仪式失控增加').count(),0)
@@ -165,7 +175,7 @@ try {
   await show(gm)
   await heading(gm,'sealed').click()
   await inspect(gm,'权限')
-  await gm.locator('aside').getByRole('button',{name:/^bob/}).click()
+  await gm.locator('aside .grants').getByRole('button',{name:/移动/}).click()
   await button(gm,'撤权').tap()
   await node(player,'sealed').waitFor({state:'detached'})
   await player.evaluate(()=>window.release())

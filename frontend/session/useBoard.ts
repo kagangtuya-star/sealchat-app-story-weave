@@ -5,6 +5,17 @@ import type { MemberList } from '../../shared/types'
 import type { BoardCommand, BoardCommandRequest, BoardSnapshot, SceneOp } from '../../shared/types'
 type Request=BoardCommandRequest | {scene:true;sceneId:string;requestId:string;expectedVersion:number;command:SceneOp}
 
+function requestId() {
+  if (typeof globalThis.crypto?.randomUUID === 'function') return crypto.randomUUID()
+  if (!globalThis.crypto?.getRandomValues) throw Error('当前环境无法生成请求 ID，请使用 HTTPS 或更新浏览器')
+  const bytes = crypto.getRandomValues(new Uint8Array(16))
+  // UUID v4 version and variant bits.
+  bytes[6] = (bytes[6] & 0x0f) | 0x40
+  bytes[8] = (bytes[8] & 0x3f) | 0x80
+  const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('')
+  return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`
+}
+
 export function useBoard() {
   const signal=shallowRef<Signal>()
   let identity=''
@@ -153,10 +164,20 @@ export function useBoard() {
       if (pending.value === request) pending.value = undefined
     }
   }
+  function prepare<T extends BoardCommand | SceneOp>(command:T) {
+    try {
+      return {requestId:requestId(), command:JSON.parse(JSON.stringify(command)) as T}
+    } catch (e) {
+      error.value = e instanceof Error ? e.message : '无法构造请求'
+      return undefined
+    }
+  }
   async function simulate(command:BoardCommand) {
     if (!client || blocked.value || !board.value?.canManage) return
     const epoch=generation
-    const request={sceneId:board.value.sceneId,requestId:crypto.randomUUID(),expectedVersion:board.value.version,command:JSON.parse(JSON.stringify(command))}
+    const payload=prepare(command)
+    if (!payload) return
+    const request={sceneId:board.value.sceneId,expectedVersion:board.value.version,...payload}
     error.value=''
     try {
       const result=await client.backend.call<{version:number;changes:string[]}>('board.preview',request)
@@ -167,7 +188,9 @@ export function useBoard() {
   }
   function send(command: BoardCommand, expectedVersion = board.value?.version) {
     if (blocked.value) return Promise.resolve(false)
-    return execute({ sceneId:board.value?.sceneId,requestId: crypto.randomUUID(), expectedVersion, command: JSON.parse(JSON.stringify(command)) })
+    const payload=prepare(command)
+    if (!payload) return Promise.resolve(false)
+    return execute({sceneId:board.value?.sceneId,expectedVersion,...payload})
   }
   async function browse(id:string) {
     if (blocked.value || !board.value?.canManage) return
@@ -182,7 +205,9 @@ export function useBoard() {
   }
   function change(command:SceneOp,expectedVersion:number) {
     if (blocked.value || !board.value?.canManage) return Promise.resolve(false)
-    return execute({scene:true,sceneId:board.value.sceneId!,requestId:crypto.randomUUID(),expectedVersion,command:JSON.parse(JSON.stringify(command))})
+    const payload=prepare(command)
+    if (!payload) return Promise.resolve(false)
+    return execute({scene:true,sceneId:board.value.sceneId!,expectedVersion,...payload})
   }
   async function readScene<T>(input:object) {
     if (!client || !board.value?.canManage || blocked.value) throw Error('当前无法读取')
